@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="今晚吃什么？一个轻量的晚餐意见收集页面。">
+  <title>今晚吃什么？</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell" id="formView">
+    <section class="visual-panel" aria-labelledby="page-title">
+      <img class="dinner-photo" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=85" alt="摆满菜肴的温馨晚餐桌">
+      <div class="visual-copy">
+        <p class="eyebrow">DINNER PLAN</p>
+        <h1 id="page-title">今晚吃什么？</h1>
+        <p>花一分钟说说你的想法，我们来定一顿大家都期待的晚餐。</p>
+      </div>
+      <a class="response-badge" href="#stats" aria-label="查看意见统计"><strong id="responseCount">0</strong><span>份意见已收到 · 查看统计</span></a>
+    </section>
+
+    <section class="form-panel" aria-label="晚餐意见表单">
+      <header class="form-heading">
+        <p class="step-label">今晚的选择</p>
+        <h2>告诉我们你的偏好</h2>
+        <p>没有标准答案，选你现在最想吃的就好。</p>
+      </header>
+
+      <form id="dinnerForm" novalidate>
+        <div class="field-grid">
+          <label class="field">
+            <span>怎么称呼你？</span>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="输入名字" maxlength="20" required>
+            <small class="error" data-error-for="name"></small>
+          </label>
+          <label class="field">
+            <span>晚餐日期</span>
+            <input id="date" name="date" type="date" required>
+            <small class="error" data-error-for="date"></small>
+          </label>
+        </div>
+
+        <fieldset class="field-group">
+          <legend>最想吃哪一类？</legend>
+          <div class="choice-grid cuisine-grid">
+            <label class="choice-card"><input type="radio" name="cuisine" value="中餐" required><span class="choice-emoji" aria-hidden="true">🥟</span><span>中餐</span></label>
+            <label class="choice-card"><input type="radio" name="cuisine" value="火锅"><span class="choice-emoji" aria-hidden="true">🍲</span><span>火锅</span></label>
+            <label class="choice-card"><input type="radio" name="cuisine" value="烧烤"><span class="choice-emoji" aria-hidden="true">🍢</span><span>烧烤</span></label>
+            <label class="choice-card"><input type="radio" name="cuisine" value="西餐"><span class="choice-emoji" aria-hidden="true">🍝</span><span>西餐</span></label>
+            <label class="choice-card"><input type="radio" name="cuisine" value="轻食"><span class="choice-emoji" aria-hidden="true">🥗</span><span>轻食</span></label>
+            <label class="choice-card"><input type="radio" name="cuisine" value="都可以"><span class="choice-emoji" aria-hidden="true">✨</span><span>都可以</span></label>
+          </div>
+          <small class="error" data-error-for="cuisine"></small>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend>人均预算</legend>
+          <div class="segmented-control">
+            <label><input type="radio" name="budget" value="50元内" required><span>50元内</span></label>
+            <label><input type="radio" name="budget" value="50-100元"><span>50-100元</span></label>
+            <label><input type="radio" name="budget" value="100元以上"><span>100元以上</span></label>
+          </div>
+          <small class="error" data-error-for="budget"></small>
+        </fieldset>
+
+        <div class="field-group">
+          <div class="range-heading"><label for="spicy">辣度接受度</label><output id="spicyOutput" for="spicy">微辣</output></div>
+          <input id="spicy" name="spicy" type="range" min="0" max="4" value="1" step="1">
+          <div class="range-labels" aria-hidden="true"><span>不辣</span><span>越辣越好</span></div>
+        </div>
+
+        <fieldset class="field-group">
+          <legend>还需要照顾这些偏好吗？</legend>
+          <div class="check-list">
+            <label><input type="checkbox" name="preferences" value="素食"><span>素食</span></label>
+            <label><input type="checkbox" name="preferences" value="少油"><span>少油</span></label>
+            <label><input type="checkbox" name="preferences" value="不吃香菜"><span>不吃香菜</span></label>
+            <label><input type="checkbox" name="preferences" value="无忌口"><span>无忌口</span></label>
+          </div>
+        </fieldset>
+
+        <label class="field field-notes">
+          <span>想吃的店或其他建议 <em>选填</em></span>
+          <textarea id="notes" name="notes" rows="3" maxlength="120" placeholder="比如：想去公司附近新开的那家店"></textarea>
+          <small class="character-count"><span id="noteCount">0</span>/120</small>
+        </label>
+
+        <button class="submit-button" type="submit"><span>提交我的意见</span><span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+  </main>
+
+  <section class="stats-page" id="statsView" hidden>
+    <nav class="stats-nav" aria-label="统计页导航">
+      <a href="#" class="back-link"><span aria-hidden="true">←</span> 返回填写</a>
+      <strong>晚餐意见</strong>
+    </nav>
+
+    <main class="stats-shell">
+      <header class="stats-heading">
+        <p class="step-label">DINNER RESULTS</p>
+        <h1>意见统计</h1>
+        <p>汇总当前浏览器中已收到的晚餐意见。</p>
+      </header>
+
+      <div class="stats-summary" aria-label="意见概览">
+        <div><span>总意见</span><strong id="statTotal">0</strong></div>
+        <div><span>热门选择</span><strong id="statTopCuisine">暂无</strong></div>
+        <div><span>主流预算</span><strong id="statTopBudget">暂无</strong></div>
+      </div>
+
+      <section class="stats-section" aria-labelledby="cuisineTitle">
+        <h2 id="cuisineTitle">餐食偏好</h2>
+        <div class="bar-chart" id="cuisineChart"></div>
+      </section>
+
+      <section class="stats-section" aria-labelledby="recentTitle">
+        <div class="stats-section-heading">
+          <h2 id="recentTitle">最近提交</h2>
+          <span id="recentCount">0 条</span>
+        </div>
+        <div class="response-list" id="recentList"></div>
+      </section>
+    </main>
+  </section>
+
+  <dialog id="successDialog" aria-labelledby="successTitle">
+    <div class="success-icon" aria-hidden="true">✓</div>
+    <h2 id="successTitle">意见已收到</h2>
+    <p id="successSummary"></p>
+    <button id="closeDialog" type="button">完成</button>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
